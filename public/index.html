@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Course Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Mobile Application Course Registration</h1>
+        <p>Fill out the form below to complete your registration.</p>
+        
+        <div id="message-container" class="message"></div>
+
+        <form id="registration-form">
+            <div class="input-group">
+                <input type="text" id="fullName" name="fullName" required>
+                <label for="fullName">Full Name</label>
+            </div>
+            <div class="input-group">
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                <label for="dateOfBirth">Date of Birth</label>
+            </div>
+            <div class="input-group">
+                <textarea id="address" name="address" rows="3" required></textarea>
+                <label for="address">Address</label>
+            </div>
+            <div class="input-group">
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <select id="degree" name="degree" required>
+                     <option value="" disabled selected>Select Degree</option>
+                    <option value="High School Diploma">High School Diploma</option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="PhD">PhD</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <input type="text" id="universityOrCollege" name="universityOrCollege" required>
+                <label for="universityOrCollege">University or College</label>
+            </div>
+            <button type="submit" class="glowing-btn">
+                <span class="glowing-txt">Register</span>
+            </button>
+        </form>
+         <div class="admin-link">
+            <a href="admin-login.html">Admin Login</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registration-form');
+        const messageContainer = document.getElementById('message-container');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    messageContainer.textContent = result.message;
+                    messageContainer.className = 'message success';
+                    form.reset();
+                } else {
+                    messageContainer.textContent = result.message;
+                    messageContainer.className = 'message error';
+                }
+            } catch (error) {
+                messageContainer.textContent = 'A network error occurred. Please try again.';
+                messageContainer.className = 'message error';
+            }
+        });
+    </script>
+</body>
+</html>

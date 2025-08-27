@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registered Applicants Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <h1>Registered Applicants Dashboard</h1>
+      <div class="header-actions">
+        <button id="notification-btn" class="glowing-btn-secondary">
+          Notifications (<span id="notif-count">0</span>)
+        </button>
+        <button id="logout-btn" class="glowing-btn-danger">
+          <span class="glowing-txt">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="message" class="message"></div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>Gender</th>
+            <th>Degree</th>
+            <th>University/College</th>
+            <th>Registration Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="applicants-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const tbody   = document.getElementById('applicants-tbody');
+    const badge   = document.getElementById('notif-count');
+    const msgBox  = document.getElementById('message');
+    const notifBtn= document.getElementById('notification-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const show = (type, text) => {
+      if (!msgBox) return;
+      msgBox.className = 'message ' + type; 
+      msgBox.textContent = text;
+    };
+
+    async function loadData(){
+      try{
+        const res = await fetch('api/get-register.php', { credentials: 'same-origin' });
+        if (res.status === 401) { location.href = 'admin-login.html'; return; }
+
+        const j = await res.json().catch(()=>({success:false, message:'Bad JSON'}));
+        if (!res.ok || !j.success) { show('error', j.message || `HTTP ${res.status}`); return; }
+
+        const data = j.data || [];
+        tbody.innerHTML = '';
+
+        if (data.length === 0){
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td colspan="8" style="text-align:center; padding:12px;">No data yet.</td>`;
+          tbody.appendChild(tr);
+          if (badge) badge.textContent = '0';
+          return;
+        }
+
+        let unread = 0;
+        data.forEach(r => {
+          const tr = document.createElement('tr');
+          if (String(r.notification) === '1'){ tr.classList.add('unread'); unread++; }
+          tr.innerHTML = `
+            <td>${r.fullName}</td>
+            <td>${r.dateOfBirth}</td>
+            <td>${r.address}</td>
+            <td>${r.gender}</td>
+            <td>${r.degree}</td>
+            <td>${r.universityOrCollege}</td>
+            <td>${r.registrationDate}</td>
+            <td><button class="btn danger del" data-id="${r.id}">Delete</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+        if (badge) badge.textContent = unread;
+        show('', ''); 
+      }catch(e){
+        show('error', 'Failed to load data.');
+      }
+    }
+
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('button.del'); if (!b) return;
+      if (!confirm('Delete this record?')) return;
+
+      const res = await fetch('api/delete_register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ id: +b.dataset.id })
+      });
+
+      const j = await res.json().catch(()=>({success:false}));
+      if (res.ok && j.success) {
+        loadData();
+      } else {
+        show('error', j.message || `HTTP ${res.status}`);
+      }
+    });
+
+    if (notifBtn){
+      notifBtn.addEventListener('click', async () => {
+        await fetch('api/reset_notifications.php', { method:'POST', credentials:'same-origin' });
+        loadData();
+      });
+    }
+
+    if (logoutBtn){
+      logoutBtn.addEventListener('click', async () => {
+        await fetch('api/logout.php', { credentials:'same-origin' });
+        location.href = 'admin-login.html';
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

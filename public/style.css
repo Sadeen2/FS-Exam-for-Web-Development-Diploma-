@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #03e9f4;
+    --dark-bg: #050801;
+    --glass-bg: rgba(10, 10, 25, 0.5);
+    --border-color: rgba(3, 233, 244, 0.4);
+    --text-color: #e0e0e0;
+    --error-color: #ff4757;
+    --success-color: #2ed573;
+    --danger-color: #ff6347;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: linear-gradient(45deg, #0a0a1a, #1a0a1a);
+}
+
+/* --- Form Styles --- */
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.form-container h1 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 2em;
+}
+
+.form-container p {
+    margin-bottom: 30px;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #fff;
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+}
+
+.input-group select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-left: 10px;
+}
+
+.input-group select option {
+    background-color: #1a0a1a;
+    color: var(--text-color);
+}
+
+.input-group label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    font-size: 1rem;
+    color: var(--text-color);
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label,
+.input-group input[type="date"]:valid ~ label {
+    top: -20px;
+    left: 0;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+}
+
+
+/* --- Button Styles --- */
+.glowing-btn, .glowing-btn-secondary, .glowing-btn-danger {
+    position: relative;
+    display: inline-block;
+    padding: 15px 30px;
+    margin-top: 20px;
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.2rem;
+    overflow: hidden;
+    transition: 0.2s;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+}
+
+.glowing-btn:hover {
+    color: var(--dark-bg);
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color), 0 0 40px var(--primary-color), 0 0 80px var(--primary-color);
+}
+
+/* --- Message Styles --- */
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    display: none; 
+}
+.message:not(:empty) {
+    display: block; 
+}
+.message.success {
+    background-color: rgba(46, 213, 115, 0.8);
+}
+.message.error {
+    background-color: rgba(255, 71, 87, 0.8);
+}
+
+.admin-link {
+    margin-top: 30px;
+}
+.admin-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: 0.3s;
+}
+.admin-link a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* --- Dashboard Styles --- */
+.dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+    color: var(--primary-color);
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.glowing-btn-secondary { color: #f1c40f; }
+.glowing-btn-secondary:hover { background: #f1c40f; box-shadow: 0 0 10px #f1c40f, 0 0 40px #f1c40f, 0 0 80px #f1c40f; color: var(--dark-bg); }
+
+.glowing-btn-danger { color: var(--danger-color); }
+.glowing-btn-danger:hover { background: var(--danger-color); box-shadow: 0 0 10px var(--danger-color), 0 0 40px var(--danger-color), 0 0 80px var(--danger-color); color: var(--dark-bg); }
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+}
+
+thead {
+    background: rgba(3, 233, 244, 0.2);
+}
+
+th {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+tbody tr {
+    transition: background-color 0.3s;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+tbody tr.unread {
+    background-color: rgba(3, 233, 244, 0.1);
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+.delete-btn:hover {
+    opacity: 0.8;
+}
